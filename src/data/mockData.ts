@@ -1,6 +1,6 @@
-import { Dish, Recipe, Ingredient, HotelTable, Order, DashboardStats } from '../types';
+import { Dishnew, Recipe, Ingredient, HotelTable, Order, DashboardStats } from '../types';
 
-export const getDishes = (): Dish[] => {
+export const getDishes = (): Dishnew[] => {
   return [
     {
       id: '1',

@@ -2,25 +2,44 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: 'Admin' | 'Waiter' | 'Customer';
-  avatar: string;
+  subdomain: string;
+  isActiveTenant: boolean;
+  message?: string;
+  role: string;
+  //role: 'Admin' | 'Waiter' | 'Customer';
+  //avatar: string;
 }
 
 export interface Dish {
-  id: string;
+  id: string; 
+  name: string;
+  description: string;
+  price: number;
+  categoryId: number;
+  categoryName : string;
+  imageUrl: string;
+  isAvailable: boolean;
+  preparationTime: number;
+  //createdDate: string;
+ // updatedDate: string;
+}
+
+
+export interface Dishnew {
+  id: string; 
   name: string;
   description: string;
   basePrice: number;
-  gstRate: number;
-  finalPrice: number;
-  category: string;
+  gstRate:number;
+  finalPrice:number;
+  //categoryId: number;
+  category : string;
   image: string;
   isAvailable: boolean;
   preparationTime: number;
   createdAt: string;
-  updatedAt: string;
+ updatedAt: string;
 }
-
 export interface Ingredient {
   id: string;
   name: string;

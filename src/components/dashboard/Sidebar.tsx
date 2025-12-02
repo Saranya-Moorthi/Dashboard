@@ -31,7 +31,8 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose, currentPage, onPageC
     if (user?.role === 'Admin' || user?.role === 'Waiter') {
       baseItems.push(
         { icon: BookOpen, label: 'Recipes', path: 'recipes', roles: ['Admin', 'Waiter'] },
-        { icon: Table2, label: 'Tables', path: 'tables', roles: ['Admin', 'Waiter'] }
+        { icon: Table2, label: 'Tables', path: 'tables', roles: ['Admin', 'Waiter'] },
+        { icon: Monitor, label: 'Category', path: 'categories', roles: ['Admin'] }
       );
     }
 

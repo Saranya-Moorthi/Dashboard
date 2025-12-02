@@ -5,6 +5,7 @@ import DashboardContent from './DashboardContent';
 import DishesPage from './pages/DishesPage';
 import RecipesPage from './pages/RecipesPage';
 import TablesPage from './pages/TablesPage';
+import CategoryPage from  './pages/CategoryPage';
 import { useAuth } from '../../context/AuthContext';
 
 const Dashboard: React.FC = () => {
@@ -21,6 +22,8 @@ const Dashboard: React.FC = () => {
         return <RecipesPage />;
       case 'tables':
         return <TablesPage />;
+      case 'categories':
+        return <CategoryPage />;
       default:
         return <DashboardContent />;
     }

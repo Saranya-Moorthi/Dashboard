@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
+import axios from 'axios';
 import { User } from '../types';
 
 interface AuthContextType {
@@ -12,7 +13,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
+  if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
@@ -22,46 +23,34 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
-// Mock users for demonstration
-const mockUsers: User[] = [
-  {
-    id: '1',
-    name: 'Hotel Manager',
-    email: 'admin@hotel.com',
-    role: 'Admin',
-    avatar: 'https://images.pexels.com/photos/1043473/pexels-photo-1043473.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&dpr=2'
-  },
-  {
-    id: '2',
-    name: 'John Waiter',
-    email: 'waiter@hotel.com',
-    role: 'Waiter',
-    avatar: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&dpr=2'
-  },
-  {
-    id: '3',
-    name: 'Sarah Customer',
-    email: 'customer@hotel.com',
-    role: 'Customer',
-    avatar: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&dpr=2'
-  }
-];
-
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<User | null>(null);
 
   const login = async (email: string, password: string): Promise<boolean> => {
-    // Mock authentication - replace with actual API call
-    const foundUser = mockUsers.find(u => u.email === email);
-    
-    if (foundUser && password === 'password123') {
-      setUser(foundUser);
-      setIsAuthenticated(true);
-      localStorage.setItem('hotel_auth', JSON.stringify(foundUser));
-      return true;
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_REACT_APP_URL}/api/Auth/validateuser`,
+        { email, password }
+      );
+
+      if (response.status === 200 && response.data) {
+        const userData = response.data; // ✅ Directly use response.data
+
+        // Save user info
+        localStorage.setItem('hotel_auth', JSON.stringify(userData));
+        setUser(userData);
+        setIsAuthenticated(true);
+
+        console.log('✅ Logged in user:', userData);
+        return true;
+      }
+
+      return false;
+    } catch (error: any) {
+      console.error('❌ Login failed:', error.response?.data || error.message);
+      return false;
     }
-    return false;
   };
 
   const logout = () => {
@@ -70,11 +59,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     localStorage.removeItem('hotel_auth');
   };
 
-  // Check for stored authentication on mount
   React.useEffect(() => {
-    const storedAuth = localStorage.getItem('hotel_auth');
-    if (storedAuth) {
-      const userData = JSON.parse(storedAuth);
+    const storedUser = localStorage.getItem('hotel_auth');
+    if (storedUser) {
+      const userData = JSON.parse(storedUser);
       setUser(userData);
       setIsAuthenticated(true);
     }
